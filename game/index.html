@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD BANK — Spend letters. Spell words. Don't go broke.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ============ TOP BAR (always visible) ============ -->
+  <header id="topbar">
+    <div class="brand"><span class="coin" aria-hidden="true">$</span> WORD&nbsp;BANK</div>
+    <div class="stats" id="top-stats">
+      <div class="stat"><span class="label">SCORE</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">STREAK</span><span id="streak" class="value">0</span></div>
+      <div class="stat"><span class="label">STRIKES</span><span id="strikes" class="value">0/3</span></div>
+      <div class="stat"><span class="label" id="timer-label">TIME</span><span id="timer" class="value">2:30</span></div>
+      <div class="stat"><span class="label">ROUND</span><span id="round" class="value">–/5</span></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-pause" class="icon-btn" type="button" title="Pause the timer">PAUSE</button>
+      <button id="btn-mute" class="icon-btn" type="button" title="Sound on/off">SOUND ON</button>
+      <button id="btn-help" class="icon-btn" type="button" title="How to play">HOW TO PLAY</button>
+    </div>
+  </header>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen">
+    <h1><span class="coin big" aria-hidden="true">$</span> WORD BANK</h1>
+    <p class="tagline">Spend letters. Spell words. Don&rsquo;t go broke.</p>
+    <div class="twist">
+      <p><strong>The twist:</strong> your letters are money. Every word you spell <strong>spends</strong> its tiles &mdash; they are gone from your bank.</p>
+      <ul>
+        <li><strong>1 &middot; READ</strong> the clue, spell the answer from your bank of 36 tiles.</li>
+        <li><strong>2 &middot; EARN</strong> interest: each correct word pays fresh tiles back. Streaks pay more.</li>
+        <li><strong>3 &middot; HUSTLE</strong> on the side: spell <em>any</em> valid word to earn +2 tiles. Spend wisely &mdash; a run is 5 clues, and an empty bank ends it.</li>
+      </ul>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">START A RUN</button>
+    <div class="sample-bank" aria-hidden="true">
+      <span class="tile sample">M<span class="val">3</span></span><span class="tile sample">O<span class="val">1</span></span><span class="tile sample">O<span class="val">1</span></span><span class="tile sample">N<span class="val">1</span></span>
+    </div>
+    <p class="sample-caption">e.g. MOON costs 4 tiles, pays 3 back</p>
+    <p class="controls-line">Click tiles or type letters &middot; Backspace or click a slot refunds &middot; Enter spells it &middot; 150 seconds &middot; 3 strikes and the run is over</p>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div id="clue-card">
+      <div class="clue-top"><span id="clue-cat" class="chip">Animals</span><span id="clue-round" class="round-note">Round 1 of 5</span></div>
+      <p id="clue-text" class="clue-text">A pet that purrs and chases mice</p>
+      <p id="clue-hint" class="clue-hint">_ _ _ &middot; 3 letters</p>
+    </div>
+
+    <div id="word-area">
+      <p id="word-hint" class="word-hint">Type or click tiles to spell the answer.</p>
+      <div id="word-slots" class="word-slots" aria-label="Your word"></div>
+      <div class="word-actions">
+        <button id="btn-submit" class="action-btn primary" type="button">SPELL IT &#10003;</button>
+        <button id="btn-clear" class="action-btn" type="button">CLEAR</button>
+      </div>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <div id="bank-panel">
+      <div class="panel-head">
+        <span class="panel-title">YOUR BANK &mdash; <span id="bank-count">36</span> tiles</span>
+        <span class="panel-note">click a tile to spend it &middot; spent tiles are gone</span>
+      </div>
+      <div id="bank-grid" class="bank-grid"></div>
+      <div class="bank-actions">
+        <button id="btn-hustle" class="action-btn hustle" type="button">SIDE HUSTLE: spell ANY valid word, earn +2 tiles (+25 pts)</button>
+        <button id="btn-swap" class="action-btn" type="button">SWAP 3 random tiles (&minus;20 pts)</button>
+      </div>
+      <p class="panel-note economy">Streak 3+ pays +4 interest &middot; leftover tiles +5 each at the end.</p>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER SCREEN ============ -->
+  <section id="screen-over" class="screen hidden">
+    <h2 id="over-title">RUN OVER</h2>
+    <p id="over-rank" class="rank">Word Clerk</p>
+    <p class="final-score">FINAL SCORE <span id="final-score">0</span></p>
+    <div id="over-stats" class="over-stats"></div>
+    <button id="btn-again" class="big-btn" type="button">PLAY AGAIN</button>
+    <p class="controls-line">Tip: long words and rare letters pay the most &mdash; and a streak multiplies everything.</p>
+  </section>
+
+  <!-- ============ HELP OVERLAY ============ -->
+  <div id="help-overlay" class="overlay hidden" role="dialog" aria-label="How to play">
+    <div class="overlay-card">
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li><strong>Your letters are money.</strong> You start with 36 tiles. Spelling a word <strong>spends</strong> its tiles &mdash; they leave your bank for good.</li>
+        <li><strong>Read the clue</strong> and spell its answer with your tiles. Click tiles or type the letters, then press <strong>SPELL IT</strong> (or Enter).</li>
+        <li><strong>Correct words pay interest:</strong> +3 fresh tiles back, +4 on a streak of 3 or more. Rare letters (J, Q, X, Z) are worth the most.</li>
+        <li><strong>Side Hustle:</strong> spell <em>any</em> valid English word to earn +2 tiles and +25 points. Wrong hustles cost nothing but a 5-second breather.</li>
+        <li><strong>SWAP</strong> trades 3 random tiles for 3 new ones (&minus;20 pts). <strong>3 wrong answers</strong> or an <strong>empty bank</strong> or the <strong>timer</strong> ends the run. Leftover tiles are worth +5 each at the end.</li>
+        <li><strong>Controls:</strong> click tiles or type letters &middot; Backspace refunds the last letter &middot; click a filled slot to take that letter back &middot; Enter spells it &middot; ? help &middot; click SOUND to mute.</li>
+      </ul>
+      <button id="btn-close-help" class="big-btn" type="button">GOT IT</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Build a make.fun bounty entry: "Build a Word Game People Want to Play"
+(competition u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01, $100, free entry).
+
+The game: WORD BANK — an original browser word game. Your letters are money:
+start with a bank of 36 letter tiles; every word you spell SPENDS its tiles.
+Correct words pay interest (fresh tiles back, more on a streak). A run is 5
+clues in 150 seconds; 3 strikes, an empty bank, or the timer ends it. A Side
+Hustle lets the player spell ANY valid English word to earn +2 tiles. SWAP
+trades 3 tiles for 3 new ones. Letter values reward rare letters; streaks
+multiply; leftover tiles pay out at the end.
+
+Rules of the build: fresh code only, no copied game; static files under
+game/ with no build step and no network; game/index.html plays in desktop
+Chrome with keyboard and mouse; the game itself shows its rules, controls and
+twist (title screen + help overlay); 3-4 real gameplay screenshots in
+screenshots/ (first by name is the cover); main.ts hands the game in with the
+kit's vendor/makefun-game.ts; LICENSE MIT; repo under bloomsX on GitHub.
+Gates before handoff: local checks + Impeccable design + detector (P0/P1
+fixed) + DeepSeek pre-submit review. No submit from the builder — the parent
+submits.
