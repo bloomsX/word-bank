@@ -1,1 +1,3 @@
+# Local dossier builds and dependencies — never part of the entry.
 out/
+node_modules/
